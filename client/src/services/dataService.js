@@ -1,0 +1,23 @@
+import api from './api';
+
+export const getWorkers = (params) => api.get('/api/workers', { params });
+export const getWorkerById = (id) => api.get(`/api/workers/${id}`);
+export const getTopWorkers = () => api.get('/api/workers/top');
+export const getNearbyWorkers = (params) => api.get('/api/workers/nearby', { params });
+export const updateWorkerProfile = (data) => api.put('/api/workers/profile', data);
+export const searchWorkers = (params) => api.get('/api/search', { params });
+export const getSuggestions = (q) => api.get('/api/search/suggestions', { params: { q } });
+export const getRecommendations = (params) => api.get('/api/recommend', { params });
+export const createBooking = (data) => api.post('/api/bookings', data);
+export const getBookings = (params) => api.get('/api/bookings', { params });
+export const getBookingById = (id) => api.get(`/api/bookings/${id}`);
+export const updateBookingStatus = (id, status) => api.put(`/api/bookings/${id}/status`, { status });
+export const createReview = (data) => api.post('/api/reviews', data);
+export const getWorkerReviews = (workerId, params) => api.get(`/api/reviews/${workerId}`, { params });
+export const getMessages = (roomId, params) => api.get(`/api/messages/${roomId}`, { params });
+export const sendMessage = (data) => api.post('/api/messages', data);
+export const getChatRooms = () => api.get('/api/messages/rooms');
+export const getFavorites = () => api.get('/api/users/favorites');
+export const addFavorite = (workerId) => api.post(`/api/users/favorites/${workerId}`);
+export const removeFavorite = (workerId) => api.delete(`/api/users/favorites/${workerId}`);
+export const updateUserProfile = (data) => api.put('/api/users/profile', data);
